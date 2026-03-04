@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadhaar Trends Analyzer - AI-Powered Insights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="map_styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+
+<body>
+    <!-- Background gradient -->
+    <div class="bg-gradient"></div>
+
+    <!-- Main Container -->
+    <div class="container full-width">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🇮🇳</span>
+                    <h1 class="logo-text">Aadhaar Trends Analyzer</h1>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text" id="statusText">Initializing...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Split Layout Container -->
+        <div class="split-layout">
+
+            <!-- Left Pane: Chat Interaction -->
+            <div class="left-pane">
+
+                <!-- Chat Container -->
+                <main class="chat-container" id="chatContainer">
+                    <!-- Welcome message -->
+                    <div class="welcome-message" id="welcomeMessage">
+                        <div class="logo-large">
+                            <span class="logo-icon">🇮🇳</span>
+                        </div>
+                        <h2>How can I help you analyze Aadhaar trends today?</h2>
+                        <p>Ask about enrollment stats, age demographics, or state comparisons.</p>
+
+                        <div class="example-queries">
+                            <div class="example-query">"Compare Maharashtra and Karnataka"</div>
+                            <div class="example-query">"Show monthly enrollment trends"</div>
+                            <div class="example-query">"Districts in Kerala"</div>
+                            <div class="example-query">"Age distribution in Tamil Nadu"</div>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Input Section -->
+                <footer class="input-section">
+                    <!-- Suggested Trends (Moved here) -->
+                    <div class="trends-container-compact" id="trendsContainer">
+                        <!-- Chips loaded here -->
+                    </div>
+
+                    <div class="input-container">
+                        <textarea id="userInput" class="message-input"
+                            placeholder="Ask about Aadhaar trends, patterns, or insights..." rows="1"></textarea>
+
+                        <button id="mapButton" class="icon-button-secondary" title="Open India Map">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                </path>
+                            </svg>
+                        </button>
+
+                        <button id="sendButton" class="send-button" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <span class="powered-by">Powered by <strong>Gemini AI</strong> × <strong>Python</strong> ×
+                            <strong>Seaborn</strong></span>
+                    </div>
+                </footer>
+            </div>
+
+            <!-- Right Pane: Visualizations Only -->
+            <div class="right-pane hidden" id="analysisPanel">
+                <div class="panel-header">
+                    <h2>� Visualizations</h2>
+                    <button class="icon-button" id="closeDashboard" title="Close Analysis">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="panel-content-scroll">
+                    <div class="charts-grid" id="dashboardCharts">
+                        <!-- Charts go here -->
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+
+        <!-- Map Overlay -->
+        <div id="mapOverlay" class="map-overlay hidden">
+            <div class="map-overlay-backdrop"></div>
+            <div class="map-container">
+                <button id="closeMapView" class="map-close-btn" title="Close Map View">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+
+                <!-- Left: India Map -->
+                <div class="map-display">
+                    <h2 class="map-title">
+                        <i class="fas fa-map-marked-alt"></i> India Aadhaar Data Map
+                    </h2>
+                    <div id="indiaMapChart" class="map-chart-container">
+                        <div class="map-loading">Loading map...</div>
+                    </div>
+                </div>
+
+                <!-- Right: Search Panel -->
+                <div class="map-search-panel">
+                    <h3 class="panel-title">
+                        <i class="fas fa-search"></i> Explore Trends
+                    </h3>
+                    <div class="map-search-input-container">
+                        <input type="text" id="mapSearchInput"
+                            placeholder="Try: 18-27 people in Karnataka, youth in Delhi, children in Maharashtra..." />
+                        <button id="mapSearchBtn" class="map-search-button">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- AI Discover Trends Button -->
+                    <button id="aiDiscoverBtn" class="ai-discover-button">
+                        <i class="fas fa-robot"></i>
+                        <span>🤖 AI Discover Trends</span>
+                    </button>
+
+                    <div id="mapSearchResults" class="map-search-results">
+                        <p class="search-hint">Click on a state or search for insights...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p>Processing your request...</p>
+        </div>
+
+        <!-- GSAP Animation Library -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+        <!-- D3.js Library -->
+        <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+        <link rel="stylesheet" href="map_3d_styles.css">
+        <script src="india_states_coords.js"></script>
+        <script src="map_components.js"></script>
+        <script src="map_search_helpers.js"></script>
+        <script src="map_3d.js"></script>
+        <script src="map_viz_helpers.js"></script>
+        <script src="map_functions.js"></script>
+        <script src="app.js"></script>
+</body>
+
+</html>

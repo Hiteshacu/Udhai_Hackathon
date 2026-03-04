@@ -1,0 +1,307 @@
+/* 3D India Map Styles */
+
+.map-container-3d {
+    perspective: 1500px;
+    perspective-origin: 50% 50%;
+    width: 100%;
+    height: 100%;
+}
+
+.india-map-svg {
+    transform-style: preserve-3d;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    will-change: transform;
+    /* Hint browser for optimization */
+    transform: translateZ(0);
+    /* Force hardware acceleration */
+}
+
+.map-group {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.state-group {
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Faster transitions */
+    will-change: transform, opacity;
+}
+
+.state-path {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Faster transitions */
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+}
+
+.state-path:hover {
+    cursor: pointer;
+}
+
+.state-label {
+    font-family: 'Inter', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* Map Tooltip */
+.map-tooltip-3d {
+    position: fixed;
+    background: linear-gradient(135deg, rgba(20, 20, 30, 0.98), rgba(30, 30, 40, 0.98));
+    border: 1px solid rgba(255, 102, 0, 0.4);
+    border-radius: 12px;
+    padding: 0;
+    pointer-events: none;
+    z-index: 10000;
+    display: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+    animation: tooltipFadeIn 0.2s ease;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tooltip-header {
+    background: linear-gradient(135deg, rgba(255, 102, 0, 0.2), rgba(255, 153, 51, 0.2));
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 102, 0, 0.3);
+    border-radius: 12px 12px 0 0;
+    color: #ff6600;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tooltip-header i {
+    font-size: 0.9rem;
+}
+
+.tooltip-content {
+    padding: 12px 15px;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    margin: 5px 0;
+}
+
+.tooltip-row i {
+    margin-right: 5px;
+    color: rgba(96, 165, 250, 0.8);
+    font-size: 0.75rem;
+}
+
+.tooltip-row strong {
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+.tooltip-hint {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tooltip-hint i {
+    font-size: 0.7rem;
+    color: rgba(255, 102, 0, 0.6);
+}
+
+/* Back Button */
+.map-back-button {
+    position: absolute;
+    top: 80px;
+    left: 20px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(255, 102, 0, 0.9), rgba(255, 153, 51, 0.9));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(255, 102, 0, 0.4);
+    transition: all 0.3s ease;
+    animation: slideInLeft 0.4s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.map-back-button:hover {
+    background: linear-gradient(135deg, rgba(255, 153, 51, 1), rgba(255, 102, 0, 1));
+    transform: translateX(-3px);
+    box-shadow: 0 6px 20px rgba(255, 102, 0, 0.6);
+}
+
+.map-back-button i {
+    font-size: 1rem;
+}
+
+/* District Overlay */
+.district-group {
+    pointer-events: all;
+}
+
+.district {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.district-path {
+    fill: rgba(96, 165, 250, 0.3);
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 0.5;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: all;
+    cursor: pointer;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.district-path:hover {
+    fill: rgba(255, 102, 0, 0.5);
+    stroke: #ff6600;
+    stroke-width: 1;
+    filter: drop-shadow(0 2px 4px rgba(255, 102, 0, 0.4));
+}
+
+.district-label {
+    fill: #fff;
+    font-size: 5px;
+    font-weight: 500;
+    text-anchor: middle;
+    pointer-events: none;
+    text-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.9);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Enhanced Map Chart Container */
+#indiaMapChart {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Loading Animation for 3D Map */
+.map-3d-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #fff;
+    gap: 20px;
+}
+
+.map-3d-loading .spinner-3d {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 102, 0, 0.2);
+    border-top-color: #ff6600;
+    border-radius: 50%;
+    animation: spin3d 1s linear infinite;
+}
+
+@keyframes spin3d {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.map-3d-loading .loading-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* State Highlight Effects */
+.state-group.highlighted .state-path {
+    stroke: #ff6600;
+    stroke-width: 3;
+    filter: drop-shadow(0 8px 16px rgba(255, 102, 0, 0.6));
+}
+
+.state-group.zoomed {
+    z-index: 100;
+}
+
+.state-group.faded {
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .map-back-button {
+        top: 60px;
+        left: 15px;
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .state-label {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .map-tooltip-3d {
+        min-width: 150px;
+    }
+
+    .tooltip-header {
+        font-size: 0.85rem;
+        padding: 10px 12px;
+    }
+
+    .tooltip-row {
+        font-size: 0.75rem;
+    }
+
+    .map-back-button {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+}
